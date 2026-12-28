@@ -1,0 +1,185 @@
+{
+  "syncedAt": "2026-12-28T15:36:50.739Z",
+  "source": "github-rest-api",
+  "username": "Venkatreddy71",
+  "profileUrl": "https://github.com/Venkatreddy71",
+  "publicReposTotal": 12,
+  "includedReposCount": 8,
+  "excludedRepos": [
+    "iov-blockchain",
+    "coding-solutions-to-github",
+    "my-project",
+    "Venkatreddy71"
+  ],
+  "compositionNote": "Repository byte composition across non-empty, non-fork authored repositories (excludes empty repos and repositories with zero owner commits). Represents codebase composition, not skill proficiency.",
+  "languageComposition": [
+    {
+      "language": "JavaScript",
+      "bytes": 877040,
+      "sharePercent": 90.8
+    },
+    {
+      "language": "CSS",
+      "bytes": 42391,
+      "sharePercent": 4.4
+    },
+    {
+      "language": "Python",
+      "bytes": 20643,
+      "sharePercent": 2.1
+    },
+    {
+      "language": "HTML",
+      "bytes": 16553,
+      "sharePercent": 1.7
+    },
+    {
+      "language": "Java",
+      "bytes": 5964,
+      "sharePercent": 0.6
+    },
+    {
+      "language": "EJS",
+      "bytes": 3060,
+      "sharePercent": 0.3
+    },
+    {
+      "language": "Dockerfile",
+      "bytes": 310,
+      "sharePercent": 0
+    }
+  ],
+  "repositories": [
+    {
+      "name": "Peoplepay360",
+      "htmlUrl": "https://github.com/Venkatreddy71/Peoplepay360",
+      "description": null,
+      "primaryLanguage": "JavaScript",
+      "pushedAt": "2026-12-25T09:22:11Z",
+      "createdAt": "2026-09-05T04:33:43Z",
+      "sizeKb": 246,
+      "stargazersCount": 0,
+      "forksCount": 0,
+      "topics": [],
+      "languages": {
+        "JavaScript": 463136,
+        "CSS": 1163,
+        "HTML": 802
+      }
+    },
+    {
+      "name": "paybridge",
+      "htmlUrl": "https://github.com/Venkatreddy71/paybridge",
+      "description": null,
+      "primaryLanguage": "JavaScript",
+      "pushedAt": "2026-12-25T09:01:34Z",
+      "createdAt": "2026-04-14T09:56:40Z",
+      "sizeKb": 420,
+      "stargazersCount": 0,
+      "forksCount": 0,
+      "topics": [],
+      "languages": {
+        "JavaScript": 51892,
+        "HTML": 795
+      }
+    },
+    {
+      "name": "DSA",
+      "htmlUrl": "https://github.com/Venkatreddy71/DSA",
+      "description": "A collection of LeetCode questions to ace the coding interview! - Created using [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)",
+      "primaryLanguage": "Java",
+      "pushedAt": "2026-11-24T11:19:50Z",
+      "createdAt": "2026-07-02T14:09:48Z",
+      "sizeKb": 55,
+      "stargazersCount": 0,
+      "forksCount": 0,
+      "topics": [],
+      "languages": {
+        "Java": 5964
+      }
+    },
+    {
+      "name": "retail-data-pipeline",
+      "htmlUrl": "https://github.com/Venkatreddy71/retail-data-pipeline",
+      "description": null,
+      "primaryLanguage": "Python",
+      "pushedAt": "2026-07-26T12:35:11Z",
+      "createdAt": "2026-07-26T11:48:40Z",
+      "sizeKb": 22,
+      "stargazersCount": 0,
+      "forksCount": 0,
+      "topics": [],
+      "languages": {
+        "Python": 20643
+      }
+    },
+    {
+      "name": "EcoSphere",
+      "htmlUrl": "https://github.com/Venkatreddy71/EcoSphere",
+      "description": null,
+      "primaryLanguage": "JavaScript",
+      "pushedAt": "2026-07-12T10:58:20Z",
+      "createdAt": "2026-07-12T03:19:54Z",
+      "sizeKb": 44063,
+      "stargazersCount": 0,
+      "forksCount": 0,
+      "topics": [],
+      "languages": {
+        "JavaScript": 343996,
+        "CSS": 36995,
+        "HTML": 1140,
+        "Dockerfile": 310
+      }
+    },
+    {
+      "name": "contacts-frontend",
+      "htmlUrl": "https://github.com/Venkatreddy71/contacts-frontend",
+      "description": null,
+      "primaryLanguage": "CSS",
+      "pushedAt": "2026-04-11T09:22:10Z",
+      "createdAt": "2026-04-11T06:57:11Z",
+      "sizeKb": 79,
+      "stargazersCount": 0,
+      "forksCount": 0,
+      "topics": [],
+      "languages": {
+        "CSS": 2891,
+        "JavaScript": 2370,
+        "HTML": 369
+      }
+    },
+    {
+      "name": "contacts-backend",
+      "htmlUrl": "https://github.com/Venkatreddy71/contacts-backend",
+      "description": null,
+      "primaryLanguage": "JavaScript",
+      "pushedAt": "2026-04-11T07:08:38Z",
+      "createdAt": "2026-04-11T06:58:29Z",
+      "sizeKb": 743,
+      "stargazersCount": 0,
+      "forksCount": 0,
+      "topics": [],
+      "languages": {
+        "JavaScript": 475
+      }
+    },
+    {
+      "name": "Venkatreddy71.github.io",
+      "htmlUrl": "https://github.com/Venkatreddy71/Venkatreddy71.github.io",
+      "description": null,
+      "primaryLanguage": "JavaScript",
+      "pushedAt": "2026-03-15T05:27:15Z",
+      "createdAt": "2026-01-03T05:29:08Z",
+      "sizeKb": 3655,
+      "stargazersCount": 0,
+      "forksCount": 0,
+      "topics": [],
+      "languages": {
+        "JavaScript": 15171,
+        "HTML": 13447,
+        "EJS": 3060,
+        "CSS": 1342
+      }
+    }
+  ]
+}

@@ -1,119 +1,84 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>Venkat Marthala</h1>
-            <div>
-            <ul  class="menu">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Services</a></li>
-                <li><a href="#">Projects</a></li>
-                <li><a href="#">Skills</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-        </div>
-        </div>
-        <div>
-            
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Venkat Marthala | Software Engineer Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Venkat Marthala (Venkatreddy71) — B.Tech CSE (Networks) undergraduate at KITS Warangal (2027) building full-stack MERN/PostgreSQL platforms, agentic AI workflows, and Python/MySQL data pipelines."
+    />
+    <meta name="author" content="Venkat Marthala" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#09090B" />
+    <link rel="canonical" href="https://venkatreddy71.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-            
-            <div id="Home" style="display: flex;">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://venkatreddy71.github.io/" />
+    <meta property="og:title" content="Venkat Marthala | Software Engineer Portfolio" />
+    <meta
+      property="og:description"
+      content="Full-stack software systems, applied & agentic AI workflows, and star-schema data engineering projects by Venkat Marthala."
+    />
+    <meta property="og:image" content="https://venkatreddy71.github.io/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
-            <div>
-                <h1>Hi I'm Venkat</h1>
-                <p style="font-size: x-large; font-style: normal;">Lorem ipsum dolor sit amet 
-                    consectetur adipisicing elit. 
-                    Saepe cumque omnis assumenda modi facere repellendus. 
-                    Dolore sit ipsa minima! Incidunt quas temporibus 
-                    aliquam at deleniti excepturi non modi illo cum. 
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. 
-                    Ipsam modi, fuga cum aspernatur illum tempore dolore omnis eaque 
-                    ab debitis quisquam soluta aliquam repellat facere. Repellat, ipsa.
-                     Dignissimos qui nam minus possimus corporis similique pariatur, 
-                     nulla voluptatem est quo expedita! Fugit eius veniam non,
-                      exercitationem illum minus repudiandae. Hic quas perferendis 
-                      quibusdam iusto dolorum ratione. Enim, voluptate quisquam laborum 
-                      facere rem nisi ut? Quae eos rem dolorum nesciunt? Ab labore tempore 
-                      tenetur, doloribus molestiae placeat quis, ipsum, assumenda vitae at 
-                      numquam fuga cupiditate unde natus saepe dicta officia culpa
-                     incidunt dolorum non error aut odio. Facere nam doloribus quis ex.</p>
-            </div>
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Venkat Marthala | Software Engineer Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Full-stack engineering, applied AI, and data pipelines — B.Tech CSE (Networks), 2027 graduate."
+    />
+    <meta name="twitter:image" content="https://venkatreddy71.github.io/images/og-image.png" />
 
-            <div>
-                <img src="download.jpg" alt="Profile pic" width="390px"/>
-            </div>
+    <!-- Theme Hydration (prevents flash before React mounts) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vm-portfolio-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.classList.remove('dark', 'light');
+          document.documentElement.classList.add(theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
 
-
-            </div>
-
-            <div id="Services" style="display: flex; background-color: burlywood; justify-content: space-between;">
-
-                <div class="box">
-                    <h3>Mobile App Development</h3>
-                    <img src="https://picsum.photos/id/3/300/300" alt="">
-                    <P>Lorem ipsum dolor sit amet consectetur adipisicing eli?</P>
-                </div>
-
-                <div class="box">
-                    <h3>FrontEnd Development</h3>
-                    <img src="https://picsum.photos/id/1/300/300" alt="">
-                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing</p>
-                </div>
-
-                <div class="box">
-                    <h3>BackEnd Development</h3>
-                    <img src="https://picsum.photos/id/5/300/300" alt="">
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing </p>
-                </div>
-                
-            </div>
-
-            <div id="Projects" >
-
-                <div style="text-align: center; text-decoration: underline;">
-                    <h1>Projects</h1>
-                </div>
-
-                <div>
-                    <ol>
-                        <h3><li>Expense tracker using Java</li></h3><br><br>
-                        <h3><li>QR Code Generator</li></h3><br><br>
-                        <h3><li>Project 3</li></h3>
-                    </ol>
-                </div>
-
-                <div></div>
-
-                <div></div>
-                
-            </div>
-
-            <div id="Skills">
-                
-            </div>
-
-            <div id="About">
-                
-            </div>
-
-            <div id="Contact">
-                
-            </div>
-
-        
-        
-        </div>
-        <br><div class="footer">Copyright 2025.All rights reserved.</div>
-    </div>
-    
-
-</body>
+    <!-- Structured Data (Verified Public Profile Only) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Venkat Marthala",
+        "alternateName": "Venkatreddy71",
+        "url": "https://venkatreddy71.github.io/",
+        "email": "mailto:venkatmarthala16@gmail.com",
+        "jobTitle": "Aspiring Software Engineer | Full-Stack Development & Applied AI",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Telangana",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Kakatiya Institute of Technology and Science, Warangal"
+        },
+        "sameAs": [
+          "https://github.com/Venkatreddy71",
+          "https://www.linkedin.com/in/venkat-marthala",
+          "https://leetcode.com/u/4LIQemzocC/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
