@@ -16,10 +16,23 @@ dist-ssr/
 *.pem
 *.key
 
-# Private input assets & original unredacted source files (keep local only)
+# Private input assets, internal audits & original unredacted source files (keep local only)
+GITHUB_ANALYSIS.md
+*GITHUB_ANALYSIS*
+*SECURITY_AUDIT*
+private/
+*.private.*
+*passport*
+*unredacted*
 passport size.jpg
 venkat marthala.pdf
-*.orig.pdf
+*.orig.*
+*.jpg
+*.jpeg
+*.doc
+*.docx
+*.pdf
+!public/resume/Venkat_Marthala_Resume.pdf
 
 # Editor & OS
 .vscode/*
