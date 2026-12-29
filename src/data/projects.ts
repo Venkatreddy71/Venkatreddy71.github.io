@@ -71,7 +71,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'A MERN-stack HR and payroll management platform modeling employee lifecycles, single-active contract overlap validation, attendance anomaly detection, leave balances, configurable salary rules, batch payruns, PDFKit payslips, and role-scoped Recharts analytics across 17 Mongoose schemas.',
     githubUrl: 'https://github.com/Venkatreddy71/Peoplepay360',
     liveDemoUrl: null,
-    liveDemoNote: 'Local MERN deployment (requires MongoDB instance & seeded demo dataset).',
+    liveDemoNote: 'Local MERN application requiring a MongoDB instance and synthetic seed dataset (no public deployment).',
     techStack: [
       'React 18',
       'Vite',
@@ -262,7 +262,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'A collaborative sustainability management platform pairing a React 19 + Vite ESG workspace with an Express, PostgreSQL, and Prisma backend featuring Groq Llama-3.3 contextual recommendations, risk summaries, LLM-assisted emissions projections, Tesseract/PDF document text extraction, and Docker Compose packaging.',
     githubUrl: 'https://github.com/Venkatreddy71/EcoSphere',
     liveDemoUrl: null,
-    liveDemoNote: 'Dockerized backend + PostgreSQL stack designed for local/containerized execution.',
+    liveDemoNote: 'Local / Docker Compose stack requiring PostgreSQL and environment configuration (no public deployment).',
     techStack: [
       'React 19',
       'Vite',
@@ -449,16 +449,18 @@ export const PROJECTS: ProjectCaseStudy[] = [
     githubUrl: 'https://github.com/Venkatreddy71/paybridge',
     liveDemoUrl: null,
     liveDemoNote:
-      'Source code and local Express + React setup available on GitHub; public live demo hidden until an updated deployment is linked.',
+      'Local Express + Vite (React 18) application; source code and local setup instructions available on GitHub (no public deployment).',
     techStack: [
       'JavaScript',
       'React 18',
+      'Vite 8',
       'Node.js',
       'Express.js',
       'Anthropic Claude SDK',
       'Groq SDK',
       'OpenExchangeRates API',
       'Axios',
+      'node:test',
     ],
     verifiedHighlights: [
       '5-iteration Claude Sonnet 4 tool-calling loop across 4 structured financial tools',
@@ -466,6 +468,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Live FX lookup via OpenExchangeRates with open.er-api.com + 60s in-memory cache',
       'Estimated bank markup comparison across 12 Indian bank presets with Indian INR formatting',
       'Mock settlement status tool (PB-001 / PB-002) clearly labeled as demo data',
+      'Lazy AI SDK clients, CORS allowlist, input validation, 0 frontend/prod-backend vulns & 5/5 node:test + E2E checks',
     ],
     previewCaption:
       'Agent orchestration routing between Claude tool-calling loops, Groq fallback, and live FX calculation modules.',
@@ -525,17 +528,17 @@ export const PROJECTS: ProjectCaseStudy[] = [
       overview:
         'PayBridge is a natural-language cross-border payment advisory prototype. Users describe an invoice or currency query in chat (or use manual calculator widgets), and an Express + Anthropic Claude agent invokes dedicated FX and comparison tools to compute estimated INR payouts.',
       technicalImplementation: [
-        'Implemented an iterative agent loop (max 5 iterations) in agent/agent.js using @anthropic-ai/sdk (claude-sonnet-4-20250514) with four JSON-schema tool definitions.',
+        'Implemented an iterative agent loop (max 5 iterations) in agent/agent.js using @anthropic-ai/sdk (claude-sonnet-4-20250514) with lazy AI SDK initialization so FX and calculator endpoints boot cleanly even when AI keys are unset.',
         'Added graceful exception fallback to groq-sdk (llama-3.3-70b-versatile) when Anthropic requests fail—explicitly returning plain text without tool execution.',
         'Built fxTool.js with a 3-tier rate lookup: OpenExchangeRates API (when OPENEXCHANGE_APP_ID is configured), free open.er-api.com endpoint, and static reference fallback rates, backed by a 60-second in-memory cache.',
-        'Implemented Indian rupee comma formatting (₹1,23,456) and estimated spread comparisons across 12 bank aliases in savingsTool.js and banksTool.js.',
+        'Implemented Indian rupee comma formatting (₹1,23,456), configurable CORS_ORIGIN / CLIENT_URL allowlists, and strict route input validation across savingsTool.js, banksTool.js, and Express API handlers.',
       ],
       backendResponsibilities: [
-        'Express server exposing /api/agent/chat, /api/fx/rate, /api/fx/banks, /api/payment/calculate, /api/payment/compare-banks, and /api/payment/status/:id.',
-        'Validation of chat message arrays, CORS support, request logging, and health endpoint (/health).',
+        'Express server exposing /api/agent/chat, /api/fx/rate, /api/fx/banks, /api/payment/calculate, /api/payment/compare-banks, and /api/payment/status/:id with CORS allowlist and request size limits.',
+        'Validation of chat message arrays and calculation parameters, request logging, and health endpoint (/health).',
       ],
       frontendResponsibilities: [
-        'React 18 UI with live FX Rate Card, Bank Spread Table, interactive Savings Calculator, and conversational Chat panel with suggestion chips.',
+        'React 18 + Vite UI configured via VITE_API_URL with live FX Rate Card, Bank Spread Table, interactive Savings Calculator, and conversational Chat panel with suggestion chips.',
       ],
       databaseDesign:
         'Stateless prototype using in-memory FX caching (60s TTL), static bank spread configuration maps, and a mock payment dictionary (MOCK_PAYMENTS) for settlement status lookups—no persistent database.',
@@ -557,15 +560,14 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'Live interbank FX fetching with 60s cache and multi-bank estimated spread comparison',
         'Standalone REST endpoints for manual calculator & bank spread table widgets',
         'Mock payment status tracker (PB-001, PB-002) with explicit demo disclaimer',
+        'Verified 5/5 backend node:test checks, CORS allowlist isolation, Vite build (0 npm audit advisories), and Playwright local E2E flow',
       ],
       limitationsAndImprovements: [
-        'Application is an advisory prototype only: it does not execute real cross-border payments, integrate banking rails, or guarantee financial savings.',
-        'Groq fallback does not pass TOOL_DEFINITIONS, so fallback replies cannot invoke live FX or calculator tools; static bank spreads (1.7%–2.3%) and mock payment statuses are simulated.',
-        'groq-sdk is listed in root package.json rather than backend/package.json, which should be consolidated for standalone backend deploys.',
-        'Public live deployment is currently omitted until an updated PayBridge frontend URL is linked.',
+        'Application is a local advisory prototype only: it does not execute real cross-border payments, integrate banking rails, or guarantee financial savings.',
+        'Groq fallback does not pass TOOL_DEFINITIONS, so fallback replies cannot invoke live FX or calculator tools; static bank spreads (1.7%–2.3%) and mock payment statuses (PB-001, PB-002) are simulated.',
       ],
       individualContributions: [
-        'Designed and implemented 100% of the repository across agent orchestration, backend Express routes/tools, and React frontend components (12 of 12 commits).',
+        'Designed and implemented the repository across Claude/Groq orchestration, Express routes/tools, Vite + React 18 UI, CORS/input validation hardening, and node:test checks.',
       ],
       contributors: [
         {
@@ -587,8 +589,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'backend/tools/banksTool.js',
         'backend/tools/savingsTool.js',
         'backend/tools/paymentTool.js',
+        'backend/tests/payment.test.js',
         'frontend/src/pages/App.jsx',
         'frontend/src/utils/api.js',
+        'frontend/vite.config.mjs',
       ],
     },
   },
@@ -606,7 +610,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     githubUrl: 'https://github.com/Venkatreddy71/retail-data-pipeline',
     liveDemoUrl: null,
     liveDemoNote:
-      'Python ETL scripts, SQL Star Schema, and Streamlit + Plotly dashboard source available on GitHub; Streamlit Community Cloud instance hibernates during inactivity.',
+      'Python ETL scripts, SQL Star Schema, and Streamlit + Plotly dashboard designed for local execution on synthetic or uploaded CSV datasets (no public deployment).',
     techStack: [
       'Python 3',
       'Pandas',
@@ -615,7 +619,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'SQL (DDL & Window Functions)',
       'Streamlit',
       'Plotly',
-      'Aiven Cloud MySQL',
       'unittest & Streamlit AppTest',
     ],
     verifiedHighlights: [
@@ -685,7 +688,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'Built generate_data.py to create a 10,000-row synthetic retail benchmark deliberately injected with ~10% mixed date formats, ~5% nulls, ~3% duplicates, and ~2% $-prefixed sales amounts.',
         'Implemented Pandas 3-compatible clean.py with a 2-pass exact + fuzzy alias mapper (e.g., mapping revenue/total/price → sales_amount), duplicate removal, currency sanitization, mixed-format pd.to_datetime standardization, and placeholder defaults for missing columns.',
         'Built load_to_mysql.py with sanitized SQL error reporting (no raw connection details exposed in Streamlit), unique INSERT IGNORE dimension loads, in-memory surrogate lookup maps, and cursor.executemany() fact inserts.',
-        'Supported both local .env configuration and Streamlit Community Cloud st.secrets (including nested [env] keys) for Aiven Cloud MySQL connectivity.',
+        'Supported local .env configuration and Streamlit secrets.toml lookups (including DB_PORT defaulting to 3306) for MySQL connectivity.',
       ],
       backendResponsibilities: [
         'Python ETL modules (generate_data.py, clean.py, load_to_mysql.py) handling schema detection, cleaning, and relational warehouse loading.',
@@ -723,7 +726,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'Loading repeated CSVs appends new rows into fact_sales rather than performing idempotent upsert on order_id; adding upsert/chunked batching and separate dim_date table would strengthen production readiness.',
       ],
       individualContributions: [
-        'Designed and implemented 100% of the ETL pipeline, MySQL star schema, SQL analytics queries, Streamlit dashboard, and Aiven/Streamlit secrets configuration (6 of 6 commits).',
+        'Designed and implemented the Python ETL scripts, MySQL Star Schema, SQL analytical queries, Streamlit/Plotly dashboard, synthetic data notices, and unittest/AppTest suite.',
       ],
       contributors: [
         {
