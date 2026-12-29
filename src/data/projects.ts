@@ -76,7 +76,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'React 18',
       'Vite',
       'Tailwind CSS',
-      'React Router v6',
+      'React Router v7',
       'Recharts',
       'Node.js',
       'Express.js',
@@ -85,14 +85,16 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'JWT & bcryptjs',
       'PDFKit',
       'Nodemailer',
+      'ESLint 9',
+      'node:test & Supertest',
     ],
     verifiedHighlights: [
       '17-model MongoDB schema with overlap-guarded employee contracts',
       'Custom Shunting-yard RPN arithmetic parser for salary formulas (zero eval)',
       '5-step payrun pipeline: Preview → Draft → Compute → Validate → Paid/Outbox',
       'Role-based access across Admin, HR Manager, Payroll User & Employee portals',
-      'HR-provisioned credential emails via Nodemailer + EmailOutbox audit trail',
-      'PDFKit payslip generation with normalized ASCII INR formatting',
+      'HR-provisioned credential emails via Nodemailer + redacted log fallback',
+      'PDFKit payslip generation with normalized ASCII INR + 7/7 node:test security & payroll checks',
     ],
     previewCaption:
       '5-layer MERN architecture linking React RBAC portals, Express guards, payroll/contract engines, and MongoDB.',
@@ -175,7 +177,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       frontendResponsibilities: [
         'React 18 + Vite client with ProtectedRoute guards tailored to Admin, HR, Payroll, and Employee permissions.',
         'Interactive 5-step CreatePayrunWizard validating employee contract readiness before persisting payrun documents.',
-        'Recharts Area/Bar/Pie analytics visualizations, CalendarView component, Email Outbox audit log screen, and quick-demo credential helpers on the login view.',
+        'Recharts Area/Bar/Pie analytics visualizations, CalendarView component, Email Outbox audit log screen, and dev/opt-in quick-role email helpers on the login view (without embedded passwords).',
       ],
       databaseDesign:
         '17 Mongoose schemas linking User ↔ Employee ↔ Department / JobPosition / WorkingSchedule, Employee → Contract → SalaryStructure → SalaryRule[], Attendance, TimeOffType / TimeOffAllocation / TimeOffRequest, and Payrun → Payslip / PayrollAlert / EmailOutbox / ActivityLog.',
@@ -188,7 +190,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
         {
           title: 'Two-Phase Payrun Preview Before Persistence',
           decision: 'Separated /api/payruns/preview from POST /api/payruns so HR inspects contract conflicts without polluting the database.',
-          impact: 'Prevents orphan draft payruns and surfaces missing/conflicting contracts upfront (verified by Jest + Supertest).',
+          impact: 'Prevents orphan draft payruns and surfaces missing/conflicting contracts upfront (verified across 7/7 node:test + Supertest checks on an isolated MongoDB test DB).',
         },
         {
           title: 'ASCII INR Normalization in PDFKit',
@@ -197,8 +199,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
         },
       ],
       verifiedFeatures: [
-        'HR-provisioned user creation with bcrypt password hashing and Nodemailer credential dispatch (console fallback when SMTP env vars are unset)',
-        'Strict overlapping RUNNING contract prevention (tested in server/tests/payroll.test.js)',
+        'Fail-closed JWT_SECRET validation, HR-only ADMIN role provisioning guards, and bcrypt hashing with log-redacted SMTP credential dispatch',
+        'Strict overlapping RUNNING contract prevention (tested across server/tests/auth.security.test.js and server/tests/payroll.test.js)',
         'Attendance clock-in/out state checks, >16h MISSING_CHECKOUT flagging, and audited HR attendance corrections',
         'Leave request approval workflow automatically deducting remaining TimeOffAllocation balances',
         'Sequential FIXED, PERCENTAGE, and FORMULA salary rule evaluation (including demo EPF 12% and Gratuity 4.81% rules)',
@@ -208,10 +210,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'Payslip dispatch records EmailOutbox entries with status DISPATCHED without invoking Nodemailer SMTP per payslip (actual SMTP transport is wired only to credential provisioning in authController.js).',
         'Marking a payrun PAID updates database status and ActivityLog entries; no real banking gateway or salary transfer rail is integrated.',
         'All employee, contract, attendance, and 250-payslip records in seedService.js are synthetic demonstration data, and statutory rules are configurable demo templates rather than certified tax compliance.',
-        'Overlap validation executes application-level queries without MongoDB multi-document transactions; future hardening should use replica-set transactions and sync ActivityLog/PayrollAlert schema enums.',
+        'Overlap validation executes application-level queries without MongoDB multi-document transactions; future hardening should use replica-set transactions for atomic overlap checks and payrun commits.',
       ],
       individualContributions: [
-        'Architected the core MERN backend across 17 Mongoose schemas, Express controllers, JWT/RBAC middleware, payroll calculation & RPN formula engines, PDFKit payslip service, Nodemailer credential service, Jest tests, and seed pipeline (6 of 8 commits).',
+        'Architected the core MERN backend across 17 Mongoose schemas, Express controllers, JWT/RBAC middleware, payroll calculation & RPN formula engines, PDFKit payslip service, Nodemailer credential service, node:test + Supertest security/payroll suites, ESLint 9 client config, and seed pipeline.',
       ],
       contributors: [
         {
@@ -240,7 +242,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'server/services/pdfService.js',
         'server/services/seedService.js',
         'server/utils/expressionParser.js',
+        'server/tests/auth.security.test.js',
         'server/tests/payroll.test.js',
+        'client/eslint.config.js',
         'client/src/App.jsx',
       ],
     },
@@ -272,14 +276,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Tesseract.js',
       'PDF-Parse & PDFKit',
       'Docker & Compose',
+      'node:test',
     ],
     verifiedHighlights: [
       '23-model PostgreSQL schema modeled via Prisma ORM across E, S, and G pillars',
       'Contextual Groq (llama-3.3-70b-versatile) ESG chat, recommendations, risk & trend summaries',
       'Heuristic weighted ESG scoring engine (40% Environmental, 30% Social, 30% Governance)',
-      'Multer + Tesseract.js / pdf-parse document upload & raw text persistence',
-      'JWT authentication, Helmet security headers, AuditLog middleware & Swagger docs',
-      'Containerized backend API + PostgreSQL 15 environment via Dockerfile & Compose',
+      'Authenticated Multer + Tesseract.js / pdf-parse document upload & raw text persistence',
+      'Fail-closed JWT auth, Helmet security headers, AuditLog middleware & Swagger docs',
+      'Verified on isolated PostgreSQL 18, Docker Compose config & 6/6 node:test security checks',
     ],
     previewCaption:
       '4-tier ESG architecture pairing React 19 + Socket.io with Express, Groq Llama-3.3, OCR, and PostgreSQL/Prisma.',
@@ -293,10 +298,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
       {
         id: 'client',
         label: 'ecosphere-client',
-        sublabel: 'React 19 + Socket.io-Client + Mock Fallback',
+        sublabel: 'React 19 + Socket.io-Client + Data Scope Badges',
         layer: 'client',
         details:
-          'Single-page dashboard connecting to /api/auth, /api/dashboard, /api/ai, and /api/documents endpoints while keeping interactive client tables backed by initial mock datasets.',
+          'Single-page dashboard reading configurable VITE_API_URL / VITE_SOCKET_URL endpoints (/api/auth, /api/dashboard, /api/ai, /api/documents) while labeling client sample workspace tables (mockData.js).',
         sourceFiles: ['ecosphere-client/src/App.jsx', 'ecosphere-client/src/data/mockData.js'],
       },
       {
@@ -341,8 +346,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
       technicalImplementation: [
         'Modeled 23 interconnected Prisma models spanning carbon tracking (EmissionFactor, ProductProfile, CarbonTransaction), governance (Policy, PolicyAcknowledgement, Audit, ComplianceIssue), social engagement (CSRActivity, Challenge, Reward, Badge), and AI persistence (AIConversation, AIMessage).',
         'Built ai.service.js and ai.controller.js to aggregate live database totals (CO2e sum, open compliance issues, active goals, historical transaction timestamps) into prompts sent to Groq Llama-3.3-70B.',
-        'Implemented document upload pipeline using Multer, pdf-parse, and Tesseract.js OCR to extract raw text from PDFs and images into the Document table.',
-        'Packaged the backend with a multi-service Docker Compose setup pairing postgres:15 with a node:18-alpine API container.',
+        'Implemented authenticated document upload pipeline using Multer, pdf-parse, and Tesseract.js OCR (removing unauthenticated static /uploads exposure) to persist extracted text into PostgreSQL.',
+        'Packaged the backend with a multi-service Docker Compose setup pairing postgres:15 with node:18-alpine using fail-closed JWT_SECRET and required POSTGRES_PASSWORD env variables.',
       ],
       backendResponsibilities: [
         'Express server with Helmet, CORS, compression, Morgan logging, JWT protection middleware, and Swagger UI docs.',
@@ -351,7 +356,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'Socket.io initialization and room subscription handler (joinRoom) alongside database AuditLog capture.',
       ],
       frontendResponsibilities: [
-        'React 19 + Vite workspace integrating live backend authentication, dashboard summary/KPI fetches, floating AI advisor drawer, document upload, and Socket.io client connection.',
+        'React 19 + Vite workspace configured with VITE_API_URL and VITE_SOCKET_URL integrating live backend auth, dashboard KPIs, AI advisor drawer, OCR upload, and explicit Live API vs. Sample Workspace status banners.',
         'Interactive ESG modules initialized with rich client datasets for CSR, challenges, compliance, and carbon views.',
       ],
       databaseDesign:
@@ -369,7 +374,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
         },
       ],
       verifiedFeatures: [
-        '23-model PostgreSQL + Prisma relational data layer with seed script and audit logging',
+        '23-model PostgreSQL + Prisma relational data layer verified against isolated PostgreSQL 18 (schema push, seed, login, KPI/dashboard & CRUD) alongside 6/6 node:test security checks',
         'Groq Llama-3.3-70B chat persistence, contextual ESG recommendations, risk summaries, and LLM-generated forecast narratives',
         'Carbon emission calculation service and weighted ESG scoring formula',
         'Image/PDF upload with Tesseract.js / pdf-parse text extraction and PDFKit/CSV report export',
@@ -379,7 +384,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'LLM-generated emissions forecasts pass historical CO2e timestamps to Llama-3.3 as a text prompt rather than using a trained or statistically validated time-series ML model.',
         'Socket.io initializes and handles joinRoom on client connect, but backend controllers do not yet invoke getIO().emit(...) on database writes (such as carbon transaction creation).',
         'Document OCR currently stores only the first 1,000 raw characters (extractedData.rawText) without automated structured metric extraction into ESG tables.',
-        'Frontend App.jsx spans 5,391 lines in one file and uses mockData.js for several interactive modules not yet bound to CRUD endpoints; Docker Compose covers api + db without a frontend container.',
+        'Frontend App.jsx spans 5,300+ lines in one file and uses mockData.js for interactive sub-tabs not yet bound to CRUD endpoints (now flagged by UI data-source banners); Docker Compose covers api + db without a frontend container.',
       ],
       individualContributions: [
         'Authored the backend architecture (`ecosphere-backend` across Prisma schema, Express controllers/services, Groq AI advisor endpoints, Tesseract/PDF OCR controller, Socket.io setup, Swagger, Dockerfile/Compose, and API test scripts) and wired frontend auth, dashboard, AI drawer, socket connection, and document upload calls (17 of 23 commits).',
@@ -424,6 +429,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'ecosphere-backend/src/config/socket.js',
         'ecosphere-backend/Dockerfile',
         'ecosphere-backend/docker-compose.yml',
+        'ecosphere-backend/tests/auth.security.test.js',
+        'ecosphere-backend/tests/routes.security.test.js',
         'ecosphere-client/src/App.jsx',
       ],
     },
@@ -599,7 +606,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     githubUrl: 'https://github.com/Venkatreddy71/retail-data-pipeline',
     liveDemoUrl: null,
     liveDemoNote:
-      'Python ETL scripts, SQL Star Schema, and Streamlit + Plotly dashboard source available on GitHub; public live demo hidden until deployment is restored.',
+      'Python ETL scripts, SQL Star Schema, and Streamlit + Plotly dashboard source available on GitHub; Streamlit Community Cloud instance hibernates during inactivity.',
     techStack: [
       'Python 3',
       'Pandas',
@@ -609,13 +616,14 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Streamlit',
       'Plotly',
       'Aiven Cloud MySQL',
+      'unittest & Streamlit AppTest',
     ],
     verifiedHighlights: [
       'Fuzzy dynamic schema auto-mapper normalizing varied CSV column headers',
       'Deduplication, currency-string stripping, mixed-date parsing & synthetic column fallback',
       'Relational Star Schema (fact_sales linked to dim_customers, dim_products, dim_regions)',
       '11 analytical SQL queries including LAG() MoM growth, RFM segmentation & 7-day moving average',
-      'On-demand Streamlit CSV upload → ETL execution → Plotly BI visualization loop',
+      'Sanitized DB errors, Pandas 3 cleaner compatibility, isolated MySQL 8.0 & Streamlit AppTest (3/3 checks)',
     ],
     previewCaption:
       '4-stage data flow from raw CSV ingestion and Pandas auto-mapping into a MySQL Star Schema and Plotly BI.',
@@ -675,8 +683,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'Retail Data Pipeline implements an interactive Extract-Transform-Load workflow in Python backed by a MySQL Star Schema and a Streamlit + Plotly dashboard connected to cloud or local MySQL.',
       technicalImplementation: [
         'Built generate_data.py to create a 10,000-row synthetic retail benchmark deliberately injected with ~10% mixed date formats, ~5% nulls, ~3% duplicates, and ~2% $-prefixed sales amounts.',
-        'Implemented clean.py with a 2-pass exact + fuzzy alias mapper (e.g., mapping revenue/total/price → sales_amount), duplicate removal, currency sanitization, mixed-format pd.to_datetime standardization, and placeholder defaults for missing columns.',
-        'Built load_to_mysql.py to execute schema DDL, load unique dimension rows with INSERT IGNORE, map surrogate primary keys back into memory, and bulk-insert fact_sales rows with cursor.executemany().',
+        'Implemented Pandas 3-compatible clean.py with a 2-pass exact + fuzzy alias mapper (e.g., mapping revenue/total/price → sales_amount), duplicate removal, currency sanitization, mixed-format pd.to_datetime standardization, and placeholder defaults for missing columns.',
+        'Built load_to_mysql.py with sanitized SQL error reporting (no raw connection details exposed in Streamlit), unique INSERT IGNORE dimension loads, in-memory surrogate lookup maps, and cursor.executemany() fact inserts.',
         'Supported both local .env configuration and Streamlit Community Cloud st.secrets (including nested [env] keys) for Aiven Cloud MySQL connectivity.',
       ],
       backendResponsibilities: [
@@ -706,7 +714,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'Fuzzy schema auto-mapper, duplicate elimination, currency cleanup, and YYYY-MM-DD date normalization',
         'MySQL Star Schema DDL (fact_sales + dim_customers, dim_products, dim_regions)',
         '11 analytical SQL queries covering MoM LAG() growth, cumulative revenue, category ranking, RFM segmentation, and moving averages',
-        'Streamlit UI with CSV upload, on-demand ETL execution, st.secrets support, and Plotly visualizations',
+        'Streamlit UI with CSV upload, on-demand ETL execution, st.secrets / DB_PORT support, synthetic dataset disclosures, and Plotly visualizations',
+        'Verified 3/3 unittest & Streamlit AppTest checks plus isolated MySQL 8.0 star-schema load (200 synthetic rows) and 11/11 SQL query execution',
       ],
       limitationsAndImprovements: [
         'Missing input columns trigger synthetic placeholder generation in clean.py (e.g., random 10–500 sales_amount or 15% mock profit); outputs from partial CSVs are demonstration placeholders rather than genuine business accounting.',
@@ -732,6 +741,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
         'sql/analysis_queries.sql',
         'dashboard.py',
         'requirements.txt',
+        'tests/test_clean.py',
       ],
     },
   },
