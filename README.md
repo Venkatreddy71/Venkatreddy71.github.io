@@ -71,24 +71,12 @@ npm run sync:github
 
 ---
 
-## GitHub Pages Deployment & Safe Migration Guide
+## Deployment
 
-Target URL: **`https://venkatreddy71.github.io/`** (from `https://github.com/Venkatreddy71/Venkatreddy71.github.io`).
+Target URL: **`https://venkatreddy71.github.io/`**
 
-Because `Venkatreddy71.github.io` currently contains earlier coursework (`index.html`, `html-css-js/`, `node-app/`, `Nodejs-modules/`), preserve the original state before deploying:
-
-1. **Preserve Existing Repository on a Backup Branch:**
-   ```bash
-   git clone https://github.com/Venkatreddy71/Venkatreddy71.github.io.git
-   cd Venkatreddy71.github.io
-   git checkout -b archive/legacy-2026-coursework
-   git push -u origin archive/legacy-2026-coursework
-   git checkout main
-   ```
-2. **Copy Built Portfolio Source Into `main` (Without Force-Pushing):**
-   - Replace the legacy files on `main` with this project's source files (`src/`, `public/`, `scripts/`, `.github/workflows/deploy.yml`, `package.json`, `package-lock.json`, `tsconfig*.json`, `vite.config.ts`, `eslint.config.js`, `index.html`, `README.md`, `.gitignore`).
-   - Commit and push cleanly to `main`.
-3. **Configure GitHub Pages Source:**
-   - Open **GitHub Repository → Settings → Pages**.
-   - Under **Build and deployment → Source**, choose **GitHub Actions**.
-   - Every push to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which runs `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and deploys `dist/` via `actions/deploy-pages@v4`.
+Pushes to `main` trigger [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which:
+1. Installs dependencies (`npm ci`)
+2. Runs ESLint (`npm run lint`) and full TypeScript project-reference validation (`npx tsc -b --noEmit`)
+3. Refreshes public repository metadata via `scripts/sync-github.mjs`
+4. Builds the production Vite bundle (`npm run build`) and deploys `dist/` to GitHub Pages using `actions/deploy-pages@v4`.
